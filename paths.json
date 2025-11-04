@@ -1,19 +1,19 @@
 {
   "mappings": [
-    "/content/aem-boilerplate-frescopa/:/",
-    "/content/aem-boilerplate-frescopa/en/:/",
-    "/content/aem-boilerplate-frescopa/en/locations/locationslist:/locations.json",
-    "/content/aem-boilerplate-frescopa/es:/es",
-    "/content/aem-boilerplate-frescopa/es/:/es/",
-    "/content/aem-boilerplate-frescopa/fr:/fr",
-    "/content/aem-boilerplate-frescopa/fr/:/fr/",
-    "/content/aem-boilerplate-frescopa/jp:/jp",
-    "/content/aem-boilerplate-frescopa/jp/:/jp/",
-    "/content/aem-boilerplate-frescopa/configuration:/.helix/config.json",
-    "/content/aem-boilerplate-frescopa/headers:/.helix/headers.json"
+    "/content/2025/45/steadybear04297/:/",
+    "/content/2025/45/steadybear04297/en/:/",
+    "/content/2025/45/steadybear04297/en/locations/locationslist:/locations.json",
+    "/content/2025/45/steadybear04297/es:/es",
+    "/content/2025/45/steadybear04297/es/:/es/",
+    "/content/2025/45/steadybear04297/fr:/fr",
+    "/content/2025/45/steadybear04297/fr/:/fr/",
+    "/content/2025/45/steadybear04297/jp:/jp",
+    "/content/2025/45/steadybear04297/jp/:/jp/",
+    "/content/2025/45/steadybear04297/configuration:/.helix/config.json",
+    "/content/2025/45/steadybear04297/headers:/.helix/headers.json"
   ],
   "includes": [
-    "/content/aem-boilerplate-frescopa/",
-    "/content/dam/aem-boilerplate-frescopa/"
+    "/content/2025/45/steadybear04297/",
+    "/content/dam/2025/45/steadybear04297/"
   ]
 }
