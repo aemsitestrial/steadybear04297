@@ -66,6 +66,38 @@ async function loadFonts() {
 }
 
 /**
+ * Ensures all images have meaningful alt text for accessibility.
+ * @param {Element} main The container element
+ */
+function decorateImages(main) {
+  const images = main.querySelectorAll('img');
+  images.forEach((img) => {
+    // Skip if image already has alt text or is in Google Maps
+    if (img.alt || img.src.includes('googleapis.com') || img.src.startsWith('data:image')) {
+      return;
+    }
+
+    // Try to get context from parent link
+    const parentLink = img.closest('a');
+    if (parentLink && parentLink.textContent.trim()) {
+      img.alt = parentLink.textContent.trim();
+      return;
+    }
+
+    // Try to get context from nearby heading
+    const section = img.closest('.section, div');
+    const heading = section?.querySelector('h1, h2, h3, h4, h5, h6');
+    if (heading && heading.textContent.trim()) {
+      img.alt = heading.textContent.trim();
+      return;
+    }
+
+    // Fallback to generic alt text
+    img.alt = 'Image';
+  });
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -86,6 +118,7 @@ export function decorateMain(main) {
   decorateLinks(main);
   decorateButtons(main);
   decorateIcons(main);
+  decorateImages(main);
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
@@ -138,7 +171,6 @@ async function loadLazy(doc) {
 
   loadCommerceLazy();
 
-  loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
 }
 
