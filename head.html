@@ -28,7 +28,14 @@
     }
 </script>
 
-<link rel="stylesheet" href="/styles/styles.css" />
+<!-- Preconnect to external domains for faster resource loading -->
+<link rel="preconnect" href="https://author-p153710-e1614654.adobeaemcloud.com" crossorigin>
+<link rel="preconnect" href="https://www.aemshop.net" crossorigin>
+<link rel="preconnect" href="https://catalog-service-sandbox.adobe.io" crossorigin>
+
+<!-- Load CSS asynchronously to avoid render blocking -->
+<link rel="stylesheet" href="/styles/styles.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/styles/styles.css"></noscript>
 
 <script type="module">
     if (!(HTMLScriptElement.supports?.('importmap'))) {
