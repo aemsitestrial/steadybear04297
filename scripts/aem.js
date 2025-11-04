@@ -294,6 +294,7 @@ function getMetadata(name, doc = document) {
  * @param {string} [alt] The image alternative text
  * @param {boolean} [eager] Set loading attribute to eager
  * @param {Array} [breakpoints] Breakpoints and corresponding params (eg. width)
+ * @param {boolean} [highPriority] Set fetchpriority to high for LCP images
  * @returns {Element} The picture element
  */
 function createOptimizedPicture(
@@ -301,6 +302,7 @@ function createOptimizedPicture(
   alt = '',
   eager = false,
   breakpoints = [{ media: '(min-width: 600px)', width: '2000' }, { width: '750' }],
+  highPriority = false,
 ) {
   const url = new URL(src, window.location.href);
   const picture = document.createElement('picture');
@@ -327,6 +329,9 @@ function createOptimizedPicture(
       const img = document.createElement('img');
       img.setAttribute('loading', eager ? 'eager' : 'lazy');
       img.setAttribute('alt', alt);
+      if (highPriority) {
+        img.setAttribute('fetchpriority', 'high');
+      }
       picture.appendChild(img);
       img.setAttribute('src', `${pathname}?width=${br.width}&format=${ext}&optimize=medium`);
     }
@@ -468,7 +473,11 @@ function decorateIcon(span, prefix = '', alt = '') {
 function decorateIcons(element, prefix = '') {
   const icons = element.querySelectorAll('span.icon');
   icons.forEach((span) => {
-    decorateIcon(span, prefix);
+    const iconName = Array.from(span.classList)
+      .find((c) => c.startsWith('icon-'))
+      ?.substring(5);
+    const altText = iconName ? iconName.replace(/-/g, ' ') : '';
+    decorateIcon(span, prefix, altText);
   });
 }
 
