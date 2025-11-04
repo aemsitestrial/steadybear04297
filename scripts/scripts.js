@@ -102,8 +102,9 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
-    applyTemplates(doc);
+    // Initialize commerce config first to prevent "No config found" warnings
     await initializeCommerce();
+    applyTemplates(doc);
     await loadCommerceEager();
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
